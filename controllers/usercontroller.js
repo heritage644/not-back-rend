@@ -75,12 +75,13 @@ if (hasExtraFields) {
  if (user && (await bcrypt.compare(password, user.password)))  {
     const accessToken = jwt.sign({
         user : {
+             id: user.id,
             userName : user.userName,
-            email : user.email,
-            id: user.id
+            email : user.email
+            
         }
     }, process.env.JWT_SECRET,
-    {expiresIn: "1m"}
+    {expiresIn: "1d"}
     
 ) 
 res.status(200).json({
@@ -88,8 +89,7 @@ res.status(200).json({
     userId: user.id,
     userName: user.userName,
     email: user.email,
-    
-   
+
     // optional: also send separately
 });
   } else {

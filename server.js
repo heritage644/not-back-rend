@@ -13,7 +13,11 @@ app.use(express.json())
 app.use( 
     "/api/users",
     require("./routes/userRoutes"))
-    
+
+    app.use( 
+    "/api/users",
+    require("./routes/getnotesroutes"))
+
 app.use( 
     "/api/users",
     require("./routes/getcontactroutes"))

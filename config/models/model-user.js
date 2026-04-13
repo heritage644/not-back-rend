@@ -3,7 +3,8 @@ const userSchema = mongoose.Schema({
     userName: {
         type : String,
         required : [true, "please add the user name"],
-        unique : true
+        unique : true,
+         lowercase :true,
     },
     password: {
         type : String,
@@ -12,7 +13,9 @@ const userSchema = mongoose.Schema({
     email: {
         type : String,
         required : [true, "please add an email"],
-        unique : [true, "email already exists"]
+        unique : [true, "email already exists"],
+        lowercase :true,
+        trim : true
     },
 },
   {
